@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>ViRead</title>
+  <style>
+    body { margin: 0; padding: 14px; width: 240px; font: 14px system-ui, sans-serif; color: #1c1c1c; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    p { margin: 0 0 12px; line-height: 1.4; color: #444; }
+    button { width: 100%; padding: 9px; font: inherit; font-weight: 600; cursor: pointer;
+             border: 0; border-radius: 6px; background: #1a5fb4; color: #fff; }
+    button:focus-visible { outline: 3px solid #f5c211; outline-offset: 2px; }
+    #aviso { margin-top: 10px; color: #a51d2d; min-height: 1em; }
+  </style>
+</head>
+<body>
+  <h1>ViRead</h1>
+  <p>Abre o texto da página num leitor limpo, com voz.</p>
+  <button id="abrir">Ler esta página</button>
+  <div id="aviso" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -2,7 +2,17 @@
 
 Extensão de navegador que ajuda na leitura de páginas web para quem tem dificuldade com o conteúdo como ele aparece na tela. A ideia é pegar a página, tirar o que atrapalha (menus, banners, anúncios, popups) e entregar o texto numa ordem de leitura coerente, com opção de ouvir em voz alta.
 
-Projeto em fase inicial. Por enquanto este repositório tem só o esboço; o código vem depois.
+Projeto em fase inicial. Já existe uma primeira versão que funciona no Chrome (ver "Testando"), mas ainda é bem crua.
+
+## Testando
+
+Não tem build nem dependência. Para carregar no Chrome:
+
+1. Abra `chrome://extensions` e ligue o "Modo do desenvolvedor".
+2. Clique em "Carregar sem compactação" e escolha a pasta deste repositório.
+3. Abra uma página de texto (notícia, blog, documentação), clique no ícone do ViRead e em "Ler esta página".
+
+No leitor: clique num parágrafo para começar dali, espaço pausa e retoma, Esc fecha.
 
 ## Por que isso
 
@@ -37,22 +47,22 @@ Alvo inicial: Chrome e navegadores baseados em Chromium (Manifest V3). Firefox f
 viread/
 ├── manifest.json
 ├── src/
-│   ├── content/      # extração do conteúdo da página
-│   ├── panel/        # interface de leitura
-│   ├── tts/          # controle da síntese de voz
-│   └── options/      # configurações
-├── docs/
+│   ├── content/
+│   │   ├── extract.js   # extração do conteúdo da página
+│   │   └── reader.js    # painel de leitura + voz
+│   └── popup/           # botão que abre o leitor
 └── README.md
 ```
 
-Vai mudar conforme eu for implementando.
+Por enquanto o painel e a voz ficam juntos no `reader.js`. Se crescer, separo.
 
 ## Roteiro
 
-- [ ] Extração básica do conteúdo principal em páginas de texto (notícia, blog, documentação)
-- [ ] Painel de leitura com ajustes visuais
-- [ ] Leitura em voz alta com controles
-- [ ] Destaque do trecho lido
+- [x] Extração básica do conteúdo principal em páginas de texto (heurística própria, sem biblioteca)
+- [x] Painel de leitura com ajustes visuais (fonte, tema claro/escuro)
+- [x] Leitura em voz alta com controles (ler/pausar, anterior/próximo, velocidade)
+- [x] Destaque do trecho lido
+- [ ] Trocar a heurística por uma biblioteca de extração, se ela se sair melhor
 - [ ] Testes em páginas reais e com leitores de tela
 - [ ] Tratar casos difíceis: páginas com conteúdo carregado dinamicamente, tabelas, código
 - [ ] Publicar na loja de extensões
